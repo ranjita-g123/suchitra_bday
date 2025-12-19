@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(120deg, #ff0080, #7928ca, #2afadf);
+      background-size: 300% 300%;
+      animation: bgMove 10s infinite alternate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: left; }
+      100% { background-position: right; }
+    }
+
+    .card {
+      background: rgba(0,0,0,0.35);
+      padding: 40px;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff0; }
+      to { text-shadow: 0 0 25px #ff69b4; }
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input { text-align: center; }
+
+    button {
+      background: linear-gradient(45deg, #ffcc00, #ff0066);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    button:hover { transform: scale(1.08); }
+
+    .hidden { display: none; }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      font-size: 2.5rem;
+      animation: floatUp 8s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Photos */
+    .photo-container {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .photo {
+      width: 100px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+      opacity: 0;
+      animation: photoPop 1s ease forwards;
+    }
+
+    .photo:nth-child(1) { animation-delay: 0.3s; }
+    .photo:nth-child(2) { animation-delay: 0.6s; }
+    .photo:nth-child(3) { animation-delay: 0.9s; }
+
+    @keyframes photoPop {
+      from {
+        transform: scale(0.5) rotate(-10deg);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎶 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop muted>
+  <source src="music_s4.mp3" type="audio/mpeg">
+</audio>
+
+<!-- STEP 1 -->
+<div class="card" id="step1">
+  <h1>🎂 Birthday Surprise 🎂</h1>
+  <p>What's your beautiful name?</p>
+  <input type="text" id="nameInput" placeholder="Enter your name" />
+  <button onclick="startWish()">Continue ✨</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="card hidden" id="step2">
+  <h1 id="wishText"></h1>
+  <p>What makes you happiest?</p>
+  <input type="text" placeholder="Your answer" />
+  <button onclick="nextQuestion()">Next 💖</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="card hidden" id="step3">
+  <h1>One More Question 🌸</h1>
+  <p>What is your dream?</p>
+  <input type="text" placeholder="Your dream" />
+  <button onclick="finalWish()">See Magic 🎉</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="card hidden" id="step4">
+  <h1 id="finalText"></h1>
+  <p>May all your dreams come true 🌟</p>
+  <p>You are special, today and always 💕</p>
+  <button onclick="showPhotos()">View Photos 📸</button>
+</div>
+
+<!-- PHOTOS -->
+<div class="card hidden" id="photoSection">
+  <h1>📸 Beautiful Memories 📸</h1>
+  <div class="photo-container">
+    <img src="s3.jpeg" class="photo">
+    <img src="s1.jpeg" class="photo">
+    <img src="s2.jpeg" class="photo">
+  </div>
+</div>
+
+<script>
+  function startWish() {
+    const name = document.getElementById('nameInput').value || 'Beautiful Soul';
+    document.getElementById('wishText').innerHTML = `🎉 Happy Birthday ${name}! 🎉`;
+
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
+
+    // 🎶 Start background music (browser-safe)
+    const music = document.getElementById('bgMusic');
+    music.play();
+    music.muted = false;
+
+    spawnBalloons();
+  }
+
+  function nextQuestion() {
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('step3').classList.remove('hidden');
+  }
+
+  function finalWish() {
+    const name = document.getElementById('nameInput').value || 'Friend';
+    document.getElementById('finalText').innerHTML = `🎂 Happy Birthday Again, ${name}! 🎂`;
+
+    document.getElementById('step3').classList.add('hidden');
+    document.getElementById('step4').classList.remove('hidden');
+
+    spawnConfetti();
+  }
+
+  function showPhotos() {
+    document.getElementById('photoSection').classList.remove('hidden');
+  }
+
+  function spawnBalloons() {
+    for (let i = 0; i < 15; i++) {
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      b.style.left = Math.random() * 100 + 'vw';
+      b.style.animationDuration = 5 + Math.random() * 5 + 's';
+      b.innerHTML = '🎈';
+      document.body.appendChild(b);
+    }
+  }
+
+  function spawnConfetti() {
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+      c.style.animationDuration = 3 + Math.random() * 3 + 's';
+      document.body.appendChild(c);
+    }
+  }
+</script>
+
+</body>
+</html>
+
